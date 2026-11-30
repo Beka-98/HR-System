@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: ghat-office-encrypted-sync
+    runtime: python
+    region: frankfurt
+    plan: 0.5c-512mb
+    branch: ghat-encrypted-sync
+    rootDir: ghat-sync-server
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --config gunicorn.conf.py wsgi:app
+    healthCheckPath: /healthz
+    autoDeployTrigger: 'off'
+    numInstances: 1
+    disk:
+      name: ghat-encrypted-office-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.10
+      - key: GHAT_DATA_DIR
+        value: /var/data/ghat
+      - key: GHAT_VAULT_CREDENTIAL_SHA256
+        value: '0000000000000000000000000000000000000000000000000000000000000000'
